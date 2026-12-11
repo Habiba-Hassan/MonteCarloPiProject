@@ -1,0 +1,31 @@
+PROJECT 3 - TEAM PRESENTATION (5-8 MINUTES)
+Monte Carlo Estimation of Pi with Executors & Futures
+
+SLIDE / PART 1 - INTRODUCTION (about 45 seconds)
+Our project estimates pi using the Monte Carlo method. We generate random points in a square from -1 to 1 on both axes. The circle has radius 1. Since the circle's area is pi and the square's area is 4, the ratio of points inside the circle to all generated points approaches pi divided by 4. Therefore, our estimate is four times the inside-point ratio.
+
+SLIDE / PART 2 - SEQUENTIAL ALGORITHM (about 45 seconds)
+The sequential estimator generates all N points in one execution flow. For each point, it checks whether x squared plus y squared is less than or equal to 1. If true, the hit counter is incremented. At the end, the estimator calculates 4 times hits divided by N. We use long for counters and double for the calculation.
+
+SLIDE / PART 3 - PARALLEL DESIGN (about 1 minute)
+The parallel estimator divides the total number of points into multiple tasks. It uses a fixed thread pool through ExecutorService. Each ParallelTask implements Callable<Long> and returns its number of hits. The submitted tasks return Future<Long> objects. We call get() on each Future to wait for the task and collect its result. We add all partial hit counts and calculate pi once all tasks finish. ThreadLocalRandom is used inside tasks to avoid contention from sharing one random generator.
+
+SLIDE / PART 4 - OOP STRUCTURE (about 45 seconds)
+SimulationConfig stores the number of points, tasks, and threads. PiEstimator defines the estimator abstraction. SequentialPiEstimator and ParallelPiEstimator implement that interface. ParallelTask contains the work performed by one callable task. PiExperimentRunner manages the experiments. Additional classes generate the convergence graph and export the summary.
+
+SLIDE / PART 5 - EXPERIMENTS AND RESULTS (about 1.5 minutes)
+We tested 100 thousand, 500 thousand, and one million points, using one, two, and four worker threads. Each configuration was repeated five times after a warm-up. We measured time using System.nanoTime. We calculated absolute error, speedup, and efficiency. The CSV file contains the complete measurements. In our recorded run, parallel execution was slower for the smallest workload because parallel overhead dominated. For larger workloads, two and four threads improved runtime in several configurations. The best observed speedup in this run was about 1.54 for one million points using two threads. These results depend on the machine and system load.
+
+SLIDE / PART 6 - CONVERGENCE AND EXPORT (about 45 seconds)
+The convergence SVG plots the cumulative pi estimate against the number of generated points. A horizontal line shows the true value of pi. The estimate fluctuates because the points are random, but it generally stabilizes as the sample count increases. The program also exports a CSV file and a readable text summary.
+
+SLIDE / PART 7 - CONCLUSION (about 30 seconds)
+The project demonstrates the Monte Carlo method, sequential and parallel execution, task submission and result collection using Futures, and the effect of workload size and thread count on performance. It also demonstrates why parallel execution has overhead and why larger workloads are more suitable for parallel processing.
+
+DEMO ORDER
+1. Run ParallelTaskTest and show that the tests pass.
+2. Run PiExperimentRunner.
+3. Show the experiment output in the console.
+4. Open results/experiments.csv.
+5. Open results/convergence.svg in a web browser.
+6. Open results/experiment_summary.txt.
