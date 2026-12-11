@@ -1,4 +1,4 @@
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class SequentialPiEstimator implements PiEstimator {
 
@@ -20,13 +20,13 @@ public class SequentialPiEstimator implements PiEstimator {
 
         // count points inside the circle
         long pointsInsideCircle = 0;
-        Random random = new Random();
+        ThreadLocalRandom random = ThreadLocalRandom.current();
 
         for (long i = 0; i < totalPoints; i++) {
 
             // x and y between -1 and 1
-            double x = random.nextDouble() * 2 - 1;
-            double y = random.nextDouble() * 2 - 1;
+            double x = random.nextDouble(-1.0, 1.0);
+            double y = random.nextDouble(-1.0, 1.0);
 
             // check if the point is inside the circle
             if (x * x + y * y <= 1) {
