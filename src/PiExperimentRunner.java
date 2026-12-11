@@ -10,7 +10,7 @@ import java.util.List;
 
 public class PiExperimentRunner {
 
-    private static final int REPEATS = 3;
+    private static final int REPEATS = 5;
     private static final int WARMUP_POINTS = 100_000;
 
     private static final long[] POINTS_VALUES = {
@@ -61,6 +61,19 @@ public class PiExperimentRunner {
         }
 
         exportToCSV(results);
+
+        try {
+            Path resultsDirectory = Paths.get("results");
+            ConvergenceVisualizer.generate(1_000_000L, 20,
+                resultsDirectory.resolve("convergence.svg"));
+            ExperimentSummaryExporter.export(
+                resultsDirectory.resolve("experiments.csv"),
+                resultsDirectory.resolve("experiment_summary.txt"));
+            System.out.println("Convergence graph saved in results/convergence.svg");
+            System.out.println("Summary saved in results/experiment_summary.txt");
+        } catch (IOException e) {
+            System.err.println("Could not generate bonus output: " + e.getMessage());
+        }
 
         System.out.println("\nAll experiments completed!");
         System.out.println("Results saved in results/experiments.csv");
