@@ -18,11 +18,11 @@ public class ParallelTask implements Callable<Long> {
         ThreadLocalRandom random = ThreadLocalRandom.current();
 
         for (long i = 0; i < numPoints; i++) {
-            // Generate random coordinates within [-1.0, 1.0)
+            // توليد إحداثيات عشوائية ضمن [-1.0, 1.0)
             double x = random.nextDouble(-1.0, 1.0);
             double y = random.nextDouble(-1.0, 1.0);
 
-            // Check if the point falls inside the unit circle (x^2 + y^2 <= 1)
+            // التحقق من الوقوع داخل دائرة نصف قطرها 1
             if ((x * x) + (y * y) <= 1.0) {
                 insideCircle++;
             }
